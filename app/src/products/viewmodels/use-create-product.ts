@@ -121,6 +121,7 @@ export function useCreateProduct(tokenParam?: string | null) {
     };
 
     const filteredProducts = useMemo(() => {
+        if (!Array.isArray(products)) return [];
         return products.filter((p) => {
             const query = searchQuery.toLowerCase().trim();
             if (!query) return true;

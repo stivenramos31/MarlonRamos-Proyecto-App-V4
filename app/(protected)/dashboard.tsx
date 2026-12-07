@@ -141,8 +141,13 @@ export default function DashboardScreen() {
           columnWrapperStyle={styles.gridRowSpace}
           contentContainerStyle={styles.productList}
           showsVerticalScrollIndicator={false}
+
           renderItem={({ item }) => (
-            <View style={styles.cardContainer}>
+            <TouchableOpacity
+              style={styles.cardContainer}
+              activeOpacity={0.85}
+              onPress={() => router.push("/(protected)/product-detail" as any)}
+            >
               <View style={styles.imageWrapper}>
                 <Image
                   source={{ uri: item.imageUrl || DEFAULT_PRODUCT_IMAGE }}
@@ -163,7 +168,7 @@ export default function DashboardScreen() {
                   </TouchableOpacity>
                 </View>
               </View>
-            </View>
+            </TouchableOpacity>
           )}
         />
       )}

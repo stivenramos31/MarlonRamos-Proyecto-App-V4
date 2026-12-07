@@ -139,6 +139,12 @@ export default function ProtectedLayout() {
             title: "Inventario",
           }}
         />
+        <Drawer.Screen
+          name="product-detail"
+          options={{
+            headerShown: false,
+          }}
+        />
       </Drawer>
     </GestureHandlerRootView>
   );

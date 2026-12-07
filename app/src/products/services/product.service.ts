@@ -37,9 +37,11 @@ export const ProductService = {
             const authTokenHeader = token.startsWith("Bearer ") ? token : `Bearer ${token}`;
             const response = await apiClient.get<ProductItem[]>(
                 `/products/category/${categoryId}`,
+                // `/auth/validate`,
                 {
                     headers: {
                         Authorization: authTokenHeader,
+                        // Authorization: authTokenHeader + "Marlon Ramos",
                     },
                 }
             );

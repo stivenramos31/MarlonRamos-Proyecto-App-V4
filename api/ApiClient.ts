@@ -7,7 +7,6 @@ export const apiClient = axios.create({
   timeout: 10000,
 });
 
-// Callback que conectará AuthContext (clearSession) sin crear dependencias circulares
 let onUnauthorizedCallback: (() => void | Promise<void>) | null = null;
 
 export const setUnauthorizedHandler = (callback: () => void | Promise<void>) => {
